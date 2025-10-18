@@ -1,7 +1,7 @@
 const Task = require('../models/task.model');
 const User = require('../models/user.model');
 
-// 🏠 Employee Dashboard
+
 exports.dashboard = async (req, res) => {
   try {
     const tasks = await Task.find({ assignedTo: req.user._id })
@@ -15,7 +15,7 @@ exports.dashboard = async (req, res) => {
 };
 
 
-// 📋 View My Tasks
+
 exports.myTasks = async (req, res) => {
   try {
     const tasks = await Task.find({ assignedTo: req.user._id })
@@ -28,7 +28,7 @@ exports.myTasks = async (req, res) => {
   }
 };
 
-// ✅ Update Task Status
+
 exports.updateTaskStatus = async (req, res) => {
   const { id } = req.params;
   const { status } = req.body;

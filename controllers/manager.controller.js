@@ -2,18 +2,17 @@ const bcrypt = require('bcrypt');
 const User = require('../models/user.model');
 const Task = require('../models/task.model');
 
-// 📊 Manager Dashboard
+
 
 exports.dashboard = async (req, res) => {
   try {
     const managerId = req.user._id;
 
-    // 🔹 Fetch employees created by this manager OR manually added (createdBy not set)
     const employees = await User.find({
       role: 'employee',
       $or: [
         { createdBy: managerId },
-        { createdBy: { $exists: false } } // manually added employees
+        { createdBy: { $exists: false } } 
       ]
     }).lean();
 
@@ -30,7 +29,7 @@ exports.dashboard = async (req, res) => {
     res.render("./pages/manager/dashboard", {
       user: req.user,
       employees,
-      employeeCount: employees.length, // ✅ Correct employee count
+      employeeCount: employees.length, 
       totalTasks,
       pendingTasks,
       completedTasks,
@@ -44,7 +43,7 @@ exports.dashboard = async (req, res) => {
 
 
 
-// 👥 Employee List (Team Page)
+
 exports.listEmployees = async (req, res) => {
   try {
     const employees = await User.find({ role: 'employee', $or: [{ createdBy: req.user._id }, { createdBy: { $exists: false } }] }).lean();
@@ -56,7 +55,7 @@ exports.listEmployees = async (req, res) => {
   }
 };
 
-// ➕ Add Employee
+
 exports.addEmployee = async (req, res) => {
   try {
     const { name, email, password } = req.body;
@@ -78,7 +77,7 @@ exports.addEmployee = async (req, res) => {
   }
 };
 
-// ✏️ Edit Employee
+
 exports.editEmployee = async (req, res) => {
   try {
     const { id } = req.params;
@@ -94,7 +93,7 @@ exports.editEmployee = async (req, res) => {
   }
 };
 
-// ❌ Delete Employee
+
 exports.deleteEmployee = async (req, res) => {
   try {
     const { id } = req.params;
@@ -110,16 +109,13 @@ exports.deleteEmployee = async (req, res) => {
   }
 };
 
-// Show Assign Task Page
-// 🧾 Show Assign Task Page
 exports.assignTaskPage = async (req, res) => {
   try {
-    // 🔹 Show both — employees created by this manager and manually added (no createdBy)
     const employees = await User.find({
       role: 'employee',
       $or: [
         { createdBy: req.user._id },
-        { createdBy: { $exists: false } } // manually added employees
+        { createdBy: { $exists: false } } 
       ]
     }).lean();
 
@@ -137,7 +133,7 @@ exports.assignTaskPage = async (req, res) => {
 };
 
 
-// 📋 Assign Task
+
 exports.assignTask = async (req, res) => {
   try {
     const { title, description, priority, deadline, assignedTo } = req.body;
@@ -158,7 +154,7 @@ exports.assignTask = async (req, res) => {
   }
 };
 
-// 🧾 All Tasks
+
 exports.listTasks = async (req, res) => {
   try {
     const tasks = await Task.find({ assignedBy: req.user._id })
@@ -174,7 +170,7 @@ exports.listTasks = async (req, res) => {
   }
 };
 
-// 📝 Update Task Status
+
 exports.updateTaskStatus = async (req, res) => {
   try {
     const { id } = req.params;
@@ -190,7 +186,7 @@ exports.updateTaskStatus = async (req, res) => {
   }
 };
 
-// 🚪 Logout
+
 exports.logoutUser = (req, res) => {
   res.clearCookie('token');
   req.flash('success_msg', 'Logout successful');
